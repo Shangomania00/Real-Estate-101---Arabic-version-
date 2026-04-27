@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>الحمودي للعقارات | دليلك الشامل في سوق دبي العقاري</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #0a1928 0%, #07121f 100%);
+            color: #e2e8f0;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #0b1a2e, #061020);
+            border-radius: 2rem;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.15);
+            overflow: hidden;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        /* header hero مع تدرج ذهبي */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 2rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #e4c580, #f5e2a0, #c9a53b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-weight: 800;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 i {
+            background: none;
+            color: #d4af37;
+            font-size: 2.8rem;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e6;
+            max-width: 700px;
+            margin: 0.75rem auto 0;
+        }
+
+        .badge-dubai {
+            background: rgba(212, 175, 55, 0.15);
+            color: #e6c87a;
+            display: inline-block;
+            padding: 0.35rem 1.3rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            backdrop-filter: blur(4px);
+        }
+
+        /* contact bar ذهبي */
+        .contact-bar {
+            background: linear-gradient(90deg, #0a1a2a, #0f293f, #0a1a2a);
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #f3e5b0;
+        }
+
+        .contact-item i {
+            font-size: 1.6rem;
+            color: #d4af37;
+        }
+
+        .contact-item a {
+            color: #f9eec1;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 3px gold;
+        }
+
+        /* جدول المحتويات */
+        .toc {
+            background: rgba(10, 25, 40, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .toc h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e6c87a;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .toc-item {
+            background: #0e1f32;
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-weight: 600;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #2a3f54;
+        }
+
+        .toc-item:hover {
+            background: linear-gradient(95deg, #1f3a54, #0e2a44);
+            border-color: #d4af37;
+            transform: translateX(6px);
+            color: #f5e2a0;
+        }
+
+        /* بطاقات العقار */
+        .section-card {
+            margin-bottom: 2.8rem;
+            scroll-margin-top: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(95deg, #10273e, #071a2b);
+            border-radius: 40px;
+            padding: 0.6rem 1.8rem;
+            margin-bottom: 1.2rem;
+            border-right: 6px solid #d4af37;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .card-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #f5e2b0;
+        }
+
+        .card-header i {
+            font-size: 2rem;
+            color: #d4af37;
+        }
+
+        .info-table {
+            background: #0a1828;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            border: 1px solid #2f4d6e;
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+
+        .info-table tr {
+            border-bottom: 1px solid #2a4055;
+        }
+
+        .info-table td, .info-table th {
+            padding: 1rem 1.2rem;
+            vertical-align: top;
+        }
+
+        .info-table td:first-child {
+            font-weight: 800;
+            background: #071a2c;
+            width: 35%;
+            color: #e6c87a;
+        }
+
+        .info-table td:last-child {
+            background: #0e1e30;
+            color: #ecf3f9;
+        }
+
+        .commission-badge {
+            background: linear-gradient(145deg, #b8860b, #d4af37);
+            color: #0a141f;
+            font-weight: 800;
+            font-size: 1.05rem;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* جدول العمولة السريع */
+        .quick-table {
+            background: linear-gradient(135deg, #071a2c, #0b1f34);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 1px solid #d4af37;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .quick-table h2 {
+            color: #f5cd7a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #07192b;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .styled-table th, .styled-table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #2b4c6e;
+        }
+
+        .styled-table th {
+            background: #d4af37;
+            color: #0a141f;
+            font-weight: 800;
+        }
+
+        .styled-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* steps timeline */
+        .steps {
+            background: #0a1d30;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin: 2rem 0;
+            border-left: 8px solid #d4af37;
+        }
+
+        .steps h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            color: #f2d98b;
+        }
+
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: #0f263d;
+            border-radius: 60px;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            border: 1px solid #2f5a7a;
+            color: #f0f4fa;
+        }
+
+        .step-number {
+            background: linear-gradient(145deg, #b8860b, #d4af37);
+            color: #091e2f;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            box-shadow: 0 2px 8px black;
+        }
+
+        /* footer واتساب */
+        .footer-note {
+            background: #0a1c2b;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin-top: 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: #0a1f2c;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-decoration: none;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #20b859;
+            transform: scale(1.02);
+            box-shadow: 0 5px 18px rgba(37, 211, 102, 0.4);
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .contact-item {
+                font-size: 0.9rem;
+            }
+        }
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero Section مع اسم الشركة -->
+    <div class="hero">
+        <h1>
+            <i class="fas fa-crown"></i> 
+            الحمودي للعقارات
+            <i class="fas fa-key"></i>
+        </h1>
+        <p>دليلكم الموثوق لفهم العقارات في دبي – الشروط، العمولات، وطرق الإغلاق بكل احترافية</p>
+        <div class="badge-dubai">
+            <i class="fas fa-map-marker-alt"></i> دبي – التميز والثقة منذ 2025
+        </div>
+    </div>
+
+    <!-- شريط التواصل الذهبي -->
+    <div class="contact-bar">
+        <div class="contact-item"><i class="fas fa-phone-alt"></i> <a href="tel:+971508800104">+971 50 880 0104</a></div>
+        <div class="contact-item"><i class="fab fa-whatsapp"></i> <a href="https://wa.me/971508800104" target="_blank">واتساب: +971508800104</a></div>
+        <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:info@alhamoudi.ae">info@alhamoudi.ae</a></div>
+        <div class="contact-item"><i class="fas fa-building"></i> مكتب دبي – البرشاء</div>
+    </div>
+
+    <!-- فهرس المحتويات -->
+    <div class="toc">
+        <h2><i class="fas fa-list-ul"></i> 📖 فهرس الدليل العقاري</h2>
+        <div class="toc-grid">
+            <a href="#benaia" class="toc-item"><i class="fas fa-building"></i> البناية (شقة)</a>
+            <a href="#makatib" class="toc-item"><i class="fas fa-briefcase"></i> المكاتب</a>
+            <a href="#mahalat" class="toc-item"><i class="fas fa-store"></i> المحلات التجارية</a>
+            <a href="#tamalokhor" class="toc-item"><i class="fas fa-globe-asia"></i> تملك حر – الأراضي</a>
+            <a href="#khalijeen" class="toc-item"><i class="fas fa-flag-checkered"></i> للخليجيين – الأراضي</a>
+            <a href="#boyout" class="toc-item"><i class="fas fa-home"></i> البيوت الجاهزة</a>
+            <a href="#tahteen" class="toc-item"><i class="fas fa-drafting-compass"></i> قيد الإنشاء</a>
+            <a href="#fanadeq" class="toc-item"><i class="fas fa-hotel"></i> الفنادق (غرف فندقية)</a>
+            <a href="#commission" class="toc-item"><i class="fas fa-percent"></i> جدول العمولة</a>
+            <a href="#steps" class="toc-item"><i class="fas fa-handshake"></i> خطوات الإغلاق</a>
+        </div>
+    </div>
+
+    <!-- 1. البناية -->
+    <div id="benaia" class="section-card">
+        <div class="card-header"><i class="fas fa-building"></i><h2>1. البناية (الشقة)</h2></div>
+        <table class="info-table"><tr><td>📌 ما هي؟</td><td>بيت صغير داخل عمارة، له بلكونة وشبابيك ومصعد</td></tr>
+        <tr><td>👥 لمن؟</td><td>للعائلات والأفراد</td></tr>
+        <tr><td>✅ الشروط</td><td>بناء حديث، مصعد، موقف سيارات، أمان</td></tr>
+        <tr><td>🔐 طريقة الإغلاق</td><td>عقد تملك أو إيجار سنوي</td></tr>
+        <tr><td>💰 نسبة العمولة</td><td><span class="commission-badge">5% من سعر البيع</span></td></tr></table>
+    </div>
+
+    <!-- 2. المكاتب -->
+    <div id="makatib" class="section-card">
+        <div class="card-header"><i class="fas fa-briefcase"></i><h2>2. المكاتب</h2></div>
+        <table class="info-table"><tr><td>📌 ما هي؟</td><td>مكان للعمل والاجتماعات والشركات</td></tr>
+        <tr><td>👥 لمن؟</td><td>للشركات ورجال الأعمال</td></tr>
+        <tr><td>✅ الشروط</td><td>قريب من المترو، إنترنت، مواقف سيارات</td></tr>
+        <tr><td>🔐 طريقة الإغلاق</td><td>إيجار سنوي أو تملك تجاري</td></tr>
+        <tr><td>💰 نسبة العمولة</td><td><span class="commission-badge">5% – 10% من الإيجار السنوي</span></td></tr></table>
+    </div>
+
+    <!-- 3. المحلات -->
+    <div id="mahalat" class="section-card">
+        <div class="card-header"><i class="fas fa-store"></i><h2>3. المحلات التجارية</h2></div>
+        <table class="info-table"><tr><td>📌 ما هي؟</td><td>مكان لبيع المنتجات (ألعاب، ملابس، مطاعم)</td></tr>
+        <tr><td>👥 لمن؟</td><td>للتجار وأصحاب المشاريع الصغيرة</td></tr>
+        <tr><td>✅ الشروط</td><td>موقع حيوي في مول أو شارع تجاري</td></tr>
+        <tr><td>🔐 طريقة الإغلاق</td><td>عقد إيجار أو تملك المحل</td></tr>
+        <tr><td>💰 نسبة العمولة</td><td><span class="commission-badge">5% من قيمة الإيجار السنوي</span></td></tr></table>
+    </div>
+
+    <!-- 4. تملك حر اراضي -->
+    <div id="tamalokhor" class="section-card">
+        <div class="card-header"><i class="fas fa-globe-asia"></i><h2>4. تملك حر – الأراضي (للجميع)</h2></div>
+        <table class="info-table"><tr><td>📌 ما هي؟</td><td>أرض فارغة يمكن البناء عليها</td></tr>
+        <tr><td>👥 لمن؟</td><td>لجميع الجنسيات في مناطق مخصصة (دبي لاند، الخيل)</td></tr>
+        <tr><td>✅ الشروط</td><td>تقع ضمن مناطق "التملك الحر" المعتمدة</td></tr>
+        <tr><td>🔐 طريقة الإغلاق</td><td>تسجيل الأرض في دائرة الأراضي</td></tr>
+        <tr><td>💰 نسبة العمولة</td><td><span class="commission-badge">2% من سعر الأرض</span></td></tr></table>
+    </div>
+
+    <!-- 5. الخليجيين -->
+    <div id="khalijeen" class="section-card">
+        <div class="card-header"><i class="fas fa-flag-checkered"></i><h2>5. للخليجيين – الأراضي</h2></div>
+        <table class="info-table"><tr><td>📌 ما هي؟</td><td>أراضي خاصة بدول مجلس التعاون الخليجي فقط</td></tr>
+        <tr><td>👥 لمن؟</td><td>مواطني الإمارات، السعودية، الكويت، قطر، البحرين، عُمان</td></tr>
+        <tr><td>✅ الشروط</td><td>إثبات الجنسية الخليجية (جواز سفر أو هوية)</td></tr>
+        <tr><td>🔐 طريقة الإغلاق</td><td>تسجيل + التحقق من الجنسية</td></tr>
+        <tr><td>💰 نسبة العمولة</td><td><span class="commission-badge">2% من سعر الأرض</span></td></tr></table>
+    </div>
+
+    <!-- 6. البيوت الجاهزة -->
+    <div id="boyout" class="section-card">
+        <div class="card-header"><i class="fas fa-home"></i><h2>6. البيوت الجاهزة (فيلا جاهزة)</h2></div>
+        <table class="info-table"><tr><td>📌 ما هي؟</td><td>فيلا مكتملة البناء وجاهزة للسكن الفوري</td></tr>
+        <tr><td>👥 لمن؟</td><td>للعائلات التي ترغب في الانتقال السريع</td></tr>
+        <tr><td>✅ الشروط</td><td>فحص المنزل قبل الشراء</td></tr>
+        <tr><td>🔐 طريقة الإغلاق</td><td>معاينة + عقد بيع + تسليم المفاتيح</td></tr>
+        <tr><td>💰 نسبة العمولة</td><td><span class="commission-badge">2% – 5% من سعر البيت</span></td></tr></table>
+    </div>
+
+    <!-- 7. قيد الانشاء -->
+    <div id="tahteen" class="section-card">
+        <div class="card-header"><i class="fas fa-drafting-compass"></i><h2>7. قيد الإنشاء (على الخريطة)</h2></div>
+        <table class="info-table"><tr><td>📌 ما هي؟</td><td>عقار لم يُبنى بعد، يشتري بناءً على المخططات</td></tr>
+        <tr><td>👥 لمن؟</td><td>للمستثمرين الذين يتحملون مخاطرة زمن البناء</td></tr>
+        <tr><td>✅ الشروط</td><td>مطور عقاري موثوق ومرخص من دائرة الأراضي</td></tr>
+        <tr><td>🔐 طريقة الإغلاق</td><td>دفعة أولى (20-30%) والباقي عند التسليم</td></tr>
+        <tr><td>💰 نسبة العمولة</td><td><span class="commission-badge">1% – 3%</span></td></tr></table>
+    </div>
+
+    <!-- 8. الفنادق -->
+    <div id="fanadeq" class="section-card">
+        <div class="card-header"><i class="fas fa-hotel"></i><h2>8. الفنادق (غرف فندقية)</h2></div>
+        <table class="info-table"><tr><td>📌 ما هي؟</td><td>غرفة داخل فندق تؤجر للسياح بشكل يومي</td></tr>
+        <tr><td>👥 لمن؟</td><td>للمستثمرين الباحثين عن دخل سياحي</td></tr>
+        <tr><td>✅ الشروط</td><td>الفندق مرخص من دائرة السياحة</td></tr>
+        <tr><td>🔐 طريقة الإغلاق</td><td>شراء غرفة فندقية (نظام حق التملك الفندقي)</td></tr>
+        <tr><td>💰 نسبة العمولة</td><td><span class="commission-badge">5% من سعر الغرفة</span></td></tr></table>
+    </div>
+
+    <!-- جدول العمولة السريع -->
+    <div id="commission" class="quick-table">
+        <h2><i class="fas fa-chart-simple"></i> 📊 جدول العمولة السريع – الحمودي للعقارات</h2>
+        <table class="styled-table">
+            <thead><tr><th>نوع العقار</th><th>الإيموجي</th><th>نسبة العمولة</th></tr></thead>
+            <tbody>
+                <tr><td>البناية (شقة)</td><td>🏢</td><td>5%</td></tr>
+                <tr><td>المكاتب</td><td>💼</td><td>5-10% (إيجار)</td></tr>
+                <tr><td>المحلات</td><td>🛍️</td><td>5%</td></tr>
+                <tr><td>أرض تملك حر</td><td>🌍</td><td>2%</td></tr>
+                <tr><td>أرض الخليجيين</td><td>🇦🇪</td><td>2%</td></tr>
+                <tr><td>بيوت جاهزة (فيلا)</td><td>🏠</td><td>2% – 5%</td></tr>
+                <tr><td>قيد الإنشاء</td><td>🏗️</td><td>1% – 3%</td></tr>
+                <tr><td>الفنادق</td><td>🏨</td><td>5%</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- خطوات الإغلاق -->
+    <div id="steps" class="steps">
+        <h2><i class="fas fa-clipboard-list"></i> 🧭 خطوات إغلاق الصفقة مع الحمودي للعقارات</h2>
+        <div class="step-list">
+            <div class="step-item"><span class="step-number">1</span> اختر العقار المناسب (شقة، مكتب، أرض..)</div>
+            <div class="step-item"><span class="step-number">2</span> تفاوض على السعر مع فريق الحمودي</div>
+            <div class="step-item"><span class="step-number">3</span> ادفع عربون (دفعة حجز صغيرة)</div>
+            <div class="step-item"><span class="step-number">4</span> توقيع عقد البيع (Form F)</div>
+            <div class="step-item"><span class="step-number">5</span> ادفع باقي المبلغ + العمولة المتفق عليها</div>
+            <div class="step-item"><span class="step-number">6</span> تسجيل العقد في دائرة الأراضي والأملاك بدبي</div>
+            <div class="step-item"><span class="step-number">7</span> استلم المفاتيح ووثائق الملكية (الصك)</div>
+        </div>
+    </div>
+
+    <!-- تواصل واتساب و ختم -->
+    <div class="footer-note">
+        <i class="fas fa-tower-cell" style="font-size: 2rem; color: #d4af37;"></i>
+        <p style="font-weight: 800; margin: 10px 0;">📞 الحمودي للعقارات – شركاؤك في النجاح العقاري بدبي</p>
+        <div class="contact-item" style="justify-content: center; margin-bottom: 12px;"><i class="fas fa-phone-alt"></i> <strong>+971 50 880 0104</strong></div>
+        <a href="https://wa.me/971508800104" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> تواصل واتساب مباشرة</a>
+        <p style="margin-top: 20px; font-size: 0.8rem; border-top: 1px solid #2f5a7a; padding-top: 12px;">دائرة الأراضي والأملاك في دبي – للاستفسار: 800 4488 | RERA مرخص</p>
+    </div>
+    <div style="text-align: center; margin-top: 1rem; font-size: 0.7rem; opacity: 0.7;">
+        <i class="fas fa-gem"></i> الحمودي للعقارات – دبي – الثقة، الشفافية، التميز
+    </div>
+</div>
+</body>
+</html>
